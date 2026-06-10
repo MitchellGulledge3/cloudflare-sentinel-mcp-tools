@@ -7,7 +7,7 @@ Cloudflare
 | where TimeGenerated >= ago(lookback)
 | where ClientRequestMethod in~ ("POST", "PUT", "GET")
 | extend NullByteCount = countof(ClientRequestURI, "%00")
-| where ClientRequestURI matches regex @'(alert\\()|(alert\\%28)|(String\\.fromCharCode\\()|(expression\\(alert)' or NullByteCount > s_threshold or WAFXSSAttackScore <= 20
+| where ClientRequestURI matches regex @'(alert\()|(alert\%28)|(String\.fromCharCode\()|(expression\(alert)' or NullByteCount > s_threshold or WAFXSSAttackScore <= 20
 | extend CompleteUrl = strcat(ClientRequestHost, ClientRequestPath)
 | summarize
     XSSProbeRequests = count(),

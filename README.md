@@ -14,20 +14,20 @@ The repo includes both:
 Official schema:
 
 ```text
-Azure/Azure-Sentinel/Solutions/Cloudflare CCF/Data Connectors/CloudflareLog_CCF/CloudflareLog_Table.json
+Azure/Azure-Sentinel/Solutions/Cloudflare/Data Connectors/CloudflareLog_CCF/CloudflareLog_Table.json
 ```
 
 Official analytic rules used as design inspiration:
 
 | Analytic rule | Tool inspired |
 | --- | --- |
-| `CloudflareCCFBadClientIp` | `Cloudflare_Bad_Client_IP_Reputation` |
-| `CloudflareCCFEmptyUA`, `CloudflareCCFMultipleUAs` | `Cloudflare_Bot_UserAgent_Anomalies` |
-| `CloudflareCCFMultipleErrorsSource` | `Cloudflare_Origin_Error_Burst_Detection` |
-| `CloudflareCCFUnexpectedCountry` | `Cloudflare_Unexpected_Geo_Access` |
-| `CloudflareCCFUnexpectedPost`, `CloudflareCCFUnexpectedRequest`, `CloudflareCCFUnexpectedUrl` | `Cloudflare_Suspicious_Request_Patterns` |
-| `CloudflareCCFWafThreatAllowed` | `Cloudflare_WAF_Allowed_Threats` |
-| `CloudflareCCFXSSProbingPattern` | `Cloudflare_XSS_Probing_Patterns` |
+| `CloudflareBadClientIp` | `Cloudflare_Bad_Client_IP_Reputation` |
+| `CloudflareEmptyUA`, `CloudflareMultipleUAs` | `Cloudflare_Bot_UserAgent_Anomalies` |
+| `CloudflareMultipleErrorsSource` | `Cloudflare_Origin_Error_Burst_Detection` |
+| `CloudflareUnexpectedCountry` | `Cloudflare_Unexpected_Geo_Access` |
+| `CloudflareUnexpectedPost`, `CloudflareUnexpectedRequest`, `CloudflareUnexpectedUrl` | `Cloudflare_Suspicious_Request_Patterns` |
+| `CloudflareWafThreatAllowed` | `Cloudflare_WAF_Allowed_Threats` |
+| `CloudflareXSSProbingPattern` | `Cloudflare_XSS_Probing_Patterns` |
 
 Important: the analytic rules use legacy parser column names like `SrcIpAddr` and `HttpRequestMethod`. These tools are re-authored against the real CCF table columns such as `ClientIP`, `ClientRequestMethod`, `ClientRequestUserAgent`, `ClientCountry`, `EdgeResponseStatus`, `SecurityAction`, and WAF attack score fields.
 

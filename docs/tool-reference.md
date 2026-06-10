@@ -16,31 +16,31 @@ Executive posture by zone: total requests, unique client IPs, blocked/challenged
 
 ## `Cloudflare_Bad_Client_IP_Reputation`
 
-Inspired by `CloudflareCCFBadClientIp`. Finds client IPs with `ClientIPClass` values such as `badHost`, `greylist`, `securityScanner`, `scan`, `tor`, and `unknown`.
+Inspired by `CloudflareBadClientIp`. Finds client IPs with `ClientIPClass` values such as `badHost`, `greylist`, `securityScanner`, `scan`, `tor`, and `unknown`.
 
 ## `Cloudflare_Bot_UserAgent_Anomalies`
 
-Inspired by `CloudflareCCFEmptyUA` and `CloudflareCCFMultipleUAs`. Finds empty user agents, many user agents per IP/time window, and low BotScore automation.
+Inspired by `CloudflareEmptyUA` and `CloudflareMultipleUAs`. Finds empty user agents, many user agents per IP/time window, and low BotScore automation.
 
 ## `Cloudflare_Origin_Error_Burst_Detection`
 
-Inspired by `CloudflareCCFMultipleErrorsSource`. Finds client IPs causing bursts of edge/origin HTTP errors over five-minute windows. Threshold is tuned to sample data (`>5`) instead of the original rule's production threshold (`>100`).
+Inspired by `CloudflareMultipleErrorsSource`. Finds client IPs causing bursts of edge/origin HTTP errors over one-hour windows. Threshold is tuned to sample data (`>1`) instead of the original rule's production threshold (`>100` over five minutes).
 
 ## `Cloudflare_Unexpected_Geo_Access`
 
-Inspired by `CloudflareCCFUnexpectedCountry`. Summarizes requests from watchlist countries such as CN, HK, RU, and IR.
+Inspired by `CloudflareUnexpectedCountry`. Summarizes requests from watchlist countries such as CN, HK, RU, and IR.
 
 ## `Cloudflare_Suspicious_Request_Patterns`
 
-Inspired by `CloudflareCCFUnexpectedPost`, `CloudflareCCFUnexpectedRequest`, and `CloudflareCCFUnexpectedUrl`. Finds admin/sensitive path probes, private-IP URL/SSRF patterns, and successful POST/PUT to file-like paths.
+Inspired by `CloudflareUnexpectedPost`, `CloudflareUnexpectedRequest`, and `CloudflareUnexpectedUrl`. Finds admin/sensitive path probes, private-IP URL/SSRF patterns, and successful POST/PUT to file-like paths.
 
 ## `Cloudflare_WAF_Allowed_Threats`
 
-Inspired by `CloudflareCCFWafThreatAllowed`. Finds requests where `SecurityAction == "allow"` despite security rule evidence or low WAF attack scores.
+Inspired by `CloudflareWafThreatAllowed`. Finds requests where `SecurityAction == "allow"` despite security rule evidence or low WAF attack scores.
 
 ## `Cloudflare_XSS_Probing_Patterns`
 
-Inspired by `CloudflareCCFXSSProbingPattern`. Finds XSS payload patterns, `%00` null-byte probing, and low WAF XSS attack scores.
+Inspired by `CloudflareXSSProbingPattern`. Finds XSS payload patterns, `%00` null-byte probing, and low WAF XSS attack scores.
 
 ## `Cloudflare_Client_IP_Investigation`
 
