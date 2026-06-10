@@ -1,0 +1,24 @@
+let lookback = 24h;
+let s_threshold = 3;
+let Cloudflare = union isfuzzy=true (
+    datatable(TimeGenerated:datetime, ZoneName:string, ClientIP:string, ClientRequestMethod:string, ClientRequestURI:string, ClientRequestPath:string, ClientRequestHost:string, ClientRequestUserAgent:string, SecurityAction:string, WAFXSSAttackScore:int, EdgeResponseStatus:int)[]
+), CloudflareV2_CL;
+Cloudflare
+| where TimeGenerated >= ago(lookback)
+| where ClientRequestMethod in~ ("POST", "PUT", "GET")
+| extend NullByteCount = countof(ClientRequestURI, "%00")
+| where ClientRequestURI matches regex @'(alert\\()|(alert\\%28)|(String\\.fromCharCode\\()|(expression\\(alert)' or NullByteCount > s_threshold or WAFXSSAttackScore <= 20
+| extend CompleteUrl = strcat(ClientRequestHost, ClientRequestPath)
+| summarize
+    XSSProbeRequests = count(),
+    MinXSSScore = min(WAFXSSAttackScore),
+    MaxNullByteCount = max(NullByteCount),
+    Uris = make_set(ClientRequestURI, 20),
+    Urls = make_set(CompleteUrl, 20),
+    Methods = make_set(ClientRequestMethod, 10),
+    UserAgents = make_set(ClientRequestUserAgent, 10),
+    Actions = make_set(SecurityAction, 10),
+    Statuses = make_set(EdgeResponseStatus, 10)
+    by ClientIP, ZoneName
+| order by XSSProbeRequests desc, MinXSSScore asc
+| take 100

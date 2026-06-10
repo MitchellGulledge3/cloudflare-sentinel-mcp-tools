@@ -1,0 +1,30 @@
+let lookback = 24h;
+let Cloudflare = union isfuzzy=true (
+    datatable(TimeGenerated:datetime, ZoneName:string, ClientIP:string, ClientCountry:string, ClientIPClass:string, ClientRequestMethod:string, ClientRequestURI:string, ClientRequestUserAgent:string, EdgeResponseStatus:int, SecurityAction:string, SecurityRuleID:string, SecurityRuleDescription:string, SecuritySources:dynamic, BotScore:int, WAFAttackScore:int, WAFXSSAttackScore:int, WAFSQLiAttackScore:int, WAFRCEAttackScore:int, ClientRequestHost:string, EdgeResponseBytes:int)[]
+), CloudflareV2_CL;
+Cloudflare
+| where TimeGenerated >= ago(lookback)
+| extend
+    IsBlocked = SecurityAction in~ ("block", "challenge", "js_challenge", "managed_challenge"),
+    IsAllowedThreat = SecurityAction =~ "allow" and (isnotempty(SecurityRuleID) or array_length(SecuritySources) > 0 or WAFAttackScore <= 20 or WAFXSSAttackScore <= 20 or WAFSQLiAttackScore <= 20 or WAFRCEAttackScore <= 20),
+    IsBadReputation = ClientIPClass in~ ("unknown", "badHost", "greylist", "securityScanner", "scan", "tor"),
+    IsBotLike = BotScore between (0 .. 29),
+    IsHttpError = EdgeResponseStatus >= 400,
+    IsSuspiciousCountry = ClientCountry in~ ("CN", "HK", "RU", "IR")
+| summarize
+    Requests = count(),
+    UniqueClientIPs = dcount(ClientIP),
+    BlockedOrChallenged = countif(IsBlocked),
+    AllowedThreats = countif(IsAllowedThreat),
+    BadReputationRequests = countif(IsBadReputation),
+    BotLikeRequests = countif(IsBotLike),
+    HttpErrors = countif(IsHttpError),
+    SuspiciousGeoRequests = countif(IsSuspiciousCountry),
+    BytesServed = sum(tolong(EdgeResponseBytes)),
+    Methods = make_set(ClientRequestMethod, 10),
+    Countries = make_set(ClientCountry, 20),
+    TopHosts = make_set(ClientRequestHost, 20)
+    by ZoneName
+| extend RiskScore = (AllowedThreats * 10) + (BadReputationRequests * 3) + (BotLikeRequests * 2) + (HttpErrors * 1) + (SuspiciousGeoRequests * 3)
+| order by RiskScore desc, Requests desc
+| take 50

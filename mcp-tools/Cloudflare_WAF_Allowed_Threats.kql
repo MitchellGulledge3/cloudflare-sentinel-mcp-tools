@@ -1,0 +1,24 @@
+let lookback = 24h;
+let Cloudflare = union isfuzzy=true (
+    datatable(TimeGenerated:datetime, ZoneName:string, ClientIP:string, ClientRequestHost:string, ClientRequestPath:string, ClientRequestURI:string, ClientRequestMethod:string, ClientRequestUserAgent:string, SecurityAction:string, SecurityRuleID:string, SecurityRuleDescription:string, SecuritySources:dynamic, WAFAttackScore:int, WAFXSSAttackScore:int, WAFSQLiAttackScore:int, WAFRCEAttackScore:int, EdgeResponseStatus:int)[]
+), CloudflareV2_CL;
+Cloudflare
+| where TimeGenerated >= ago(lookback)
+| where SecurityAction =~ "allow"
+| where isnotempty(SecurityRuleID) or array_length(SecuritySources) > 0 or WAFAttackScore <= 20 or WAFXSSAttackScore <= 20 or WAFSQLiAttackScore <= 20 or WAFRCEAttackScore <= 20
+| extend CompleteUrl = strcat(ClientRequestHost, ClientRequestPath)
+| summarize
+    AllowedThreatRequests = count(),
+    MinWAFAttackScore = min(WAFAttackScore),
+    MinXSSScore = min(WAFXSSAttackScore),
+    MinSQLiScore = min(WAFSQLiAttackScore),
+    MinRCEScore = min(WAFRCEAttackScore),
+    Rules = make_set(SecurityRuleID, 20),
+    RuleDescriptions = make_set(SecurityRuleDescription, 20),
+    Sources = make_set(SecuritySources, 20),
+    Urls = make_set(CompleteUrl, 20),
+    UserAgents = make_set(ClientRequestUserAgent, 10),
+    Statuses = make_set(EdgeResponseStatus, 10)
+    by ZoneName, ClientIP
+| order by AllowedThreatRequests desc, MinWAFAttackScore asc
+| take 100

@@ -1,0 +1,34 @@
+let lookback = 24h;
+let ClientIp = trim(@" ", "{ClientIP}");
+let Cloudflare = union isfuzzy=true (
+    datatable(TimeGenerated:datetime, ZoneName:string, ClientIP:string, ClientIPClass:string, ClientCountry:string, ClientRequestMethod:string, ClientRequestHost:string, ClientRequestURI:string, ClientRequestUserAgent:string, EdgeResponseStatus:int, SecurityAction:string, BotScore:int, WAFAttackScore:int, WAFXSSAttackScore:int, WAFSQLiAttackScore:int, WAFRCEAttackScore:int, RayID:string)[]
+), CloudflareV2_CL;
+Cloudflare
+| where TimeGenerated >= ago(lookback)
+| where isnotempty(ClientIp) and ClientIP == ClientIp
+| summarize
+    Requests = count(),
+    Zones = make_set(ZoneName, 10),
+    Countries = make_set(ClientCountry, 10),
+    IPClasses = make_set(ClientIPClass, 10),
+    Methods = make_set(ClientRequestMethod, 10),
+    Hosts = make_set(ClientRequestHost, 20),
+    Uris = make_set(ClientRequestURI, 20),
+    UserAgents = make_set(ClientRequestUserAgent, 20),
+    Statuses = make_set(EdgeResponseStatus, 20),
+    Actions = make_set(SecurityAction, 10),
+    MinBotScore = min(BotScore),
+    MinWAFAttackScore = min(WAFAttackScore),
+    MinXSSScore = min(WAFXSSAttackScore),
+    MinSQLiScore = min(WAFSQLiAttackScore),
+    MinRCEScore = min(WAFRCEAttackScore),
+    RayIds = make_set(RayID, 20),
+    FirstSeen = min(TimeGenerated),
+    LastSeen = max(TimeGenerated)
+    by ClientIP
+| extend RiskSummary = case(
+    MinWAFAttackScore <= 20 or MinXSSScore <= 20 or MinSQLiScore <= 20 or MinRCEScore <= 20, "WAF attack score indicates likely malicious traffic",
+    MinBotScore <= 29, "Low BotScore indicates likely automation",
+    IPClasses has_any ("badHost", "securityScanner", "scan", "tor"), "Client IP reputation indicates elevated risk",
+    "No high-confidence risk signal in this 24h summary"
+)

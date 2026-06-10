@@ -1,0 +1,21 @@
+let lookback = 24h;
+let threshold = 5;
+let Cloudflare = union isfuzzy=true (
+    datatable(TimeGenerated:datetime, ZoneName:string, ClientIP:string, ClientRequestMethod:string, ClientRequestHost:string, ClientRequestURI:string, EdgeResponseStatus:int, OriginResponseStatus:int, OriginIP:string, ClientRequestUserAgent:string)[]
+), CloudflareV2_CL;
+Cloudflare
+| where TimeGenerated >= ago(lookback)
+| where ClientRequestMethod =~ "GET"
+| where EdgeResponseStatus >= 400 or OriginResponseStatus >= 400
+| summarize
+    ErrorCount = count(),
+    Statuses = make_set(EdgeResponseStatus, 10),
+    OriginStatuses = make_set(OriginResponseStatus, 10),
+    Hosts = make_set(ClientRequestHost, 10),
+    Uris = make_set(ClientRequestURI, 20),
+    UserAgents = make_set(ClientRequestUserAgent, 10),
+    OriginIPs = make_set(OriginIP, 10)
+    by ClientIP, ZoneName, bin(TimeGenerated, 5m)
+| where ErrorCount > threshold
+| order by ErrorCount desc
+| take 50

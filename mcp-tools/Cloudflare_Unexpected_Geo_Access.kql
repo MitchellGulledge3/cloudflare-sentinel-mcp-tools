@@ -1,0 +1,22 @@
+let lookback = 24h;
+let watch_countries = dynamic(["CN", "HK", "RU", "IR"]);
+let Cloudflare = union isfuzzy=true (
+    datatable(TimeGenerated:datetime, ZoneName:string, ClientIP:string, ClientCountry:string, ClientIPCountry:string, ClientCity:string, ClientRequestHost:string, ClientRequestPath:string, ClientRequestMethod:string, ClientRequestUserAgent:string, SecurityAction:string, EdgeResponseStatus:int)[]
+), CloudflareV2_CL;
+Cloudflare
+| where TimeGenerated >= ago(lookback)
+| extend Country = coalesce(ClientCountry, ClientIPCountry)
+| where Country in~ (watch_countries)
+| extend CompleteUrl = strcat(ClientRequestHost, ClientRequestPath)
+| summarize
+    Requests = count(),
+    ClientIPs = make_set(ClientIP, 20),
+    Cities = make_set(ClientCity, 20),
+    Urls = make_set(CompleteUrl, 20),
+    Methods = make_set(ClientRequestMethod, 10),
+    UserAgents = make_set(ClientRequestUserAgent, 10),
+    Actions = make_set(SecurityAction, 10),
+    Statuses = make_set(EdgeResponseStatus, 10)
+    by ZoneName, Country
+| order by Requests desc
+| take 50

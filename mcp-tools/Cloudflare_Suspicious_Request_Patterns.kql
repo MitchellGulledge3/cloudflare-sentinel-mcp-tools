@@ -1,0 +1,31 @@
+let lookback = 24h;
+let suspicious_paths = dynamic(["/admin", "/admin.php", "wp-admin", ".htaccess", "/etc/shadow", "/etc/passwd", "/etc/hosts", "/etc/ssh/"]);
+let upload_ext = dynamic([".jpg", ".jpeg", ".gif", ".png", ".icon", ".ico", ".xml", ".swf", ".svg", ".ppt", ".pttx", ".doc", ".docx", ".rtf", ".pdf", ".tif", ".zip", ".mov"]);
+let Cloudflare = union isfuzzy=true (
+    datatable(TimeGenerated:datetime, ZoneName:string, ClientIP:string, ClientRequestMethod:string, ClientRequestURI:string, ClientRequestPath:string, ClientRequestHost:string, ClientRequestUserAgent:string, ClientRequestBytes:int, EdgeResponseBytes:int, EdgeResponseStatus:int, SecurityAction:string)[]
+), CloudflareV2_CL;
+Cloudflare
+| where TimeGenerated >= ago(lookback)
+| extend
+    LooksLikeAdminProbe = ClientRequestMethod =~ "GET" and ClientRequestURI has_any (suspicious_paths),
+    LooksLikePrivateIpUrl = ClientRequestMethod =~ "GET" and ClientRequestURI matches regex @'(127\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})|(10\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})|(172\\.1[6-9]\\.\\d{1,3}\\.\\d{1,3})|(172\\.2[0-9]\\.\\d{1,3}\\.\\d{1,3})|(172\\.3[0-1]\\.\\d{1,3}\\.\\d{1,3})|(192\\.168\\.\\d{1,3}\\.\\d{1,3})',
+    FileExtension = extract(@'.*(\\.\\w+)$', 1, ClientRequestURI)
+| extend
+    LooksLikeUnexpectedUpload = ClientRequestMethod in~ ("POST", "PUT") and EdgeResponseStatus between (200 .. 299) and (ClientRequestBytes > 0 or EdgeResponseBytes > 0) and FileExtension in~ (upload_ext)
+| where LooksLikeAdminProbe or LooksLikePrivateIpUrl or LooksLikeUnexpectedUpload
+| extend Finding = case(
+    LooksLikePrivateIpUrl, "Potential SSRF/private IP URL",
+    LooksLikeUnexpectedUpload, "Unexpected successful POST/PUT to file-like path",
+    LooksLikeAdminProbe, "Administrative or sensitive path probing",
+    "Suspicious request"
+)
+| summarize
+    Requests = count(),
+    Uris = make_set(ClientRequestURI, 20),
+    Hosts = make_set(ClientRequestHost, 10),
+    UserAgents = make_set(ClientRequestUserAgent, 10),
+    Actions = make_set(SecurityAction, 10),
+    Statuses = make_set(EdgeResponseStatus, 10)
+    by Finding, ClientIP, ZoneName
+| order by Requests desc
+| take 100

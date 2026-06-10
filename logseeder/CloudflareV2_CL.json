@@ -1,0 +1,5976 @@
+{
+  "name": "CloudflareV2_CL",
+  "columns": [
+    {
+      "name": "TimeGenerated",
+      "type": "datetime"
+    },
+    {
+      "name": "AccountID",
+      "type": "string",
+      "values": [
+        "acct-prod-001",
+        "acct-prod-002",
+        "acct-edge-003"
+      ]
+    },
+    {
+      "name": "Action",
+      "type": "string",
+      "values": [
+        "allow",
+        "block",
+        "challenge",
+        "log"
+      ]
+    },
+    {
+      "name": "ActionResult",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "ActionType",
+      "type": "string",
+      "values": [
+        "firewall",
+        "waf",
+        "rateLimit",
+        "botManagement"
+      ]
+    },
+    {
+      "name": "ActorEmail",
+      "type": "string",
+      "values": [
+        "admin@contoso.com",
+        "secops@contoso.com",
+        ""
+      ]
+    },
+    {
+      "name": "ActorID",
+      "type": "string",
+      "values": [
+        "actorid-001",
+        "actorid-002",
+        ""
+      ]
+    },
+    {
+      "name": "ActorIP",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "ActorType",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "AlertID",
+      "type": "string",
+      "values": [
+        "alertid-001",
+        "alertid-002",
+        ""
+      ]
+    },
+    {
+      "name": "AlertReasons",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Allowed",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "AppDomain",
+      "type": "string",
+      "values": [
+        "contoso.com",
+        "api.contoso.com",
+        "login.contoso.com",
+        ""
+      ]
+    },
+    {
+      "name": "Application",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ApplicationIDs",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "ApplicationNames",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "AppUUID",
+      "type": "string",
+      "values": [
+        "appuuid-001",
+        "appuuid-002",
+        ""
+      ]
+    },
+    {
+      "name": "AssetDisplayName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "AssetExternalID",
+      "type": "string",
+      "values": [
+        "assetexternalid-001",
+        "assetexternalid-002",
+        ""
+      ]
+    },
+    {
+      "name": "AssetLink",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "AssetMetadata",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "Attachments",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "AttackCampaignID",
+      "type": "string",
+      "values": [
+        "attackcampaignid-001",
+        "attackcampaignid-002",
+        ""
+      ]
+    },
+    {
+      "name": "AttackID",
+      "type": "string",
+      "values": [
+        "attackid-001",
+        "attackid-002",
+        ""
+      ]
+    },
+    {
+      "name": "AttackVector",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "AuthoritativeNameServerIPs",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "BlockedFileHash",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "BlockedFileName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "BlockedFileReason",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "BlockedFileSize",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "BlockedFileType",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Body",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "BodyLength",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "BotDetectionIDs",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "BotDetectionTags",
+      "type": "dynamic",
+      "values": [
+        [],
+        [
+          "curl"
+        ],
+        [
+          "python_requests"
+        ],
+        [
+          "sqlmap"
+        ],
+        [
+          "empty_ua"
+        ],
+        [
+          "headless_browser"
+        ]
+      ]
+    },
+    {
+      "name": "BotScore",
+      "type": "int",
+      "values": [
+        1,
+        2,
+        5,
+        8,
+        15,
+        25,
+        50,
+        75,
+        99
+      ]
+    },
+    {
+      "name": "BotScoreSrc",
+      "type": "string",
+      "values": [
+        "Machine Learning",
+        "Heuristics",
+        "Verified Bot",
+        "Not Computed"
+      ]
+    },
+    {
+      "name": "BotTags",
+      "type": "dynamic",
+      "values": [
+        [],
+        [
+          "automated"
+        ],
+        [
+          "scanner"
+        ],
+        [
+          "headless_browser"
+        ],
+        [
+          "likely_automated",
+          "scanner"
+        ]
+      ]
+    },
+    {
+      "name": "BytesReceived",
+      "type": "int",
+      "values": [
+        0,
+        128,
+        512,
+        1024,
+        8192
+      ]
+    },
+    {
+      "name": "BytesSent",
+      "type": "int",
+      "values": [
+        128,
+        1024,
+        4096,
+        20000,
+        150000
+      ]
+    },
+    {
+      "name": "CacheCacheStatus",
+      "type": "string",
+      "values": [
+        "hit",
+        "miss",
+        "dynamic",
+        "bypass",
+        "expired"
+      ]
+    },
+    {
+      "name": "CacheReserveUsed",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "CacheResponseBytes",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "CacheResponseStatus",
+      "type": "int",
+      "values": [
+        200,
+        301,
+        302,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "CacheTieredFill",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "CategoryIDs",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "CategoryNames",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "CC",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "CCName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientAddress",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientASN",
+      "type": "int",
+      "values": [
+        13335,
+        15169,
+        16509,
+        14061,
+        9009,
+        4134,
+        7922
+      ]
+    },
+    {
+      "name": "ClientASNDescription",
+      "type": "string",
+      "values": [
+        "Cloudflare WARP",
+        "Comcast Cable",
+        "Google Cloud",
+        "DigitalOcean",
+        "Tor Exit Node",
+        "M247 Europe",
+        "China Telecom",
+        "Unknown ASN"
+      ]
+    },
+    {
+      "name": "ClientBytes",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ClientCity",
+      "type": "string",
+      "values": [
+        "Seattle",
+        "San Francisco",
+        "London",
+        "Frankfurt",
+        "Hong Kong",
+        "Moscow",
+        "Tehran",
+        "Amsterdam"
+      ]
+    },
+    {
+      "name": "ClientCountry",
+      "type": "string",
+      "values": [
+        "US",
+        "US",
+        "CA",
+        "GB",
+        "DE",
+        "CN",
+        "HK",
+        "RU",
+        "IR",
+        "BR",
+        "NL"
+      ]
+    },
+    {
+      "name": "ClientDeviceType",
+      "type": "string",
+      "values": [
+        "desktop",
+        "mobile",
+        "bot",
+        "unknown"
+      ]
+    },
+    {
+      "name": "ClientIP",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "185.220.101.34",
+        "91.234.99.42",
+        "45.33.32.156",
+        "178.62.55.120",
+        "10.0.4.100",
+        "192.168.1.10"
+      ]
+    },
+    {
+      "name": "ClientIPASN",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ClientIPASNDescription",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "ClientIPClass",
+      "type": "string",
+      "values": [
+        "clean",
+        "unknown",
+        "badHost",
+        "greylist",
+        "securityScanner",
+        "scan",
+        "tor"
+      ]
+    },
+    {
+      "name": "ClientIPCountry",
+      "type": "string",
+      "values": [
+        "US",
+        "US",
+        "CA",
+        "GB",
+        "DE",
+        "CN",
+        "HK",
+        "RU",
+        "IR",
+        "BR",
+        "NL"
+      ]
+    },
+    {
+      "name": "ClientLatitude",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientLongitude",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientMatchedIpFirewall",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "ClientMTLSAuthCertFingerprint",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientMTLSAuthStatus",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientPort",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ClientProto",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientRefererHost",
+      "type": "string",
+      "values": [
+        "contoso.com",
+        "login.contoso.com",
+        ""
+      ]
+    },
+    {
+      "name": "ClientRefererPath",
+      "type": "string",
+      "values": [
+        "/",
+        "/login",
+        "/admin",
+        "/etc/passwd",
+        "/search?q=test"
+      ]
+    },
+    {
+      "name": "ClientRefererQuery",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientRefererScheme",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientRegionCode",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientRequestBytes",
+      "type": "int",
+      "values": [
+        0,
+        128,
+        512,
+        1024,
+        4096,
+        8192,
+        20000
+      ]
+    },
+    {
+      "name": "ClientRequestHost",
+      "type": "string",
+      "values": [
+        "contoso.com",
+        "api.contoso.com",
+        "shop.contoso.com",
+        "login.contoso.com",
+        "admin.contoso.com"
+      ]
+    },
+    {
+      "name": "ClientRequestMethod",
+      "type": "string",
+      "values": [
+        "GET",
+        "GET",
+        "GET",
+        "POST",
+        "POST",
+        "PUT",
+        "DELETE",
+        "HEAD"
+      ]
+    },
+    {
+      "name": "ClientRequestPath",
+      "type": "string",
+      "values": [
+        "/",
+        "/login",
+        "/api/v1/orders",
+        "/wp-admin",
+        "/admin.php",
+        "/etc/passwd",
+        "/.env",
+        "/images/logo.png",
+        "/upload/avatar.jpg",
+        "/search"
+      ]
+    },
+    {
+      "name": "ClientRequestProtocol",
+      "type": "string",
+      "values": [
+        "HTTP/1.1",
+        "HTTP/2",
+        "HTTP/3"
+      ]
+    },
+    {
+      "name": "ClientRequestQuery",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientRequestReferer",
+      "type": "string",
+      "values": [
+        "https://contoso.com/",
+        "https://login.contoso.com/",
+        ""
+      ]
+    },
+    {
+      "name": "ClientRequestScheme",
+      "type": "string",
+      "values": [
+        "https",
+        "http"
+      ]
+    },
+    {
+      "name": "ClientRequestSource",
+      "type": "string",
+      "values": [
+        "eyeball",
+        "worker",
+        "edgeWorkerCacheAPI"
+      ]
+    },
+    {
+      "name": "ClientRequestURI",
+      "type": "string",
+      "values": [
+        "/",
+        "/login",
+        "/api/v1/orders?id=1001",
+        "/wp-admin",
+        "/admin.php",
+        "/etc/passwd",
+        "/.env",
+        "/images/logo.png",
+        "/upload/avatar.jpg",
+        "/search?q=%3Cscript%3Ealert(1)%3C/script%3E",
+        "http://127.0.0.1/admin",
+        "http://10.0.0.5/metadata",
+        "/static/logo.svg"
+      ]
+    },
+    {
+      "name": "ClientRequestUserAgent",
+      "type": "string",
+      "values": [
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/125.0",
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) Safari/605.1.15",
+        "",
+        "curl/8.4.0",
+        "python-requests/2.31.0",
+        "sqlmap/1.7",
+        "masscan/1.3",
+        "Go-http-client/1.1",
+        "Cloudflare-Healthchecks/1.0"
+      ]
+    },
+    {
+      "name": "ClientResponseCode",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ClientSrcPort",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ClientSSLCipher",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "ClientSSLProtocol",
+      "type": "string",
+      "values": [
+        "TLSv1.2",
+        "TLSv1.3",
+        "none"
+      ]
+    },
+    {
+      "name": "ClientTCPHandshakeDurationMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ClientTcpRtt",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ClientTCPRTTMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ClientTLSCipher",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "ClientTlsClientHelloServerName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientTLSHandshakeDurationMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ClientTlsProtocol",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientTlsStatus",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientTLSVersion",
+      "type": "string",
+      "values": [
+        "TLSv1.2",
+        "TLSv1.3",
+        "QUIC"
+      ]
+    },
+    {
+      "name": "ClientVersion",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClientXRequestedWith",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ClusterID",
+      "type": "string",
+      "values": [
+        "clusterid-001",
+        "clusterid-002",
+        ""
+      ]
+    },
+    {
+      "name": "CNAMECategoryIDs",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "CNAMECategoryNames",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "CNAMEs",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "CNAMEsReversed",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "ColoCity",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ColoCode",
+      "type": "string",
+      "values": [
+        "SEA",
+        "SFO",
+        "LHR",
+        "FRA",
+        "HKG",
+        "AMS",
+        "IAD",
+        "DFW"
+      ]
+    },
+    {
+      "name": "ColoCountry",
+      "type": "string",
+      "values": [
+        "US",
+        "GB",
+        "DE",
+        "HK",
+        "NL"
+      ]
+    },
+    {
+      "name": "ColoGeoHash",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ColoID",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ColoName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Connection",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ConnectionCloseReason",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ConnectionReuse",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "ConnectTimestamp",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ContentScanObjResults",
+      "type": "dynamic",
+      "values": [
+        [],
+        [
+          "clean"
+        ],
+        [
+          "malicious"
+        ],
+        [
+          "suspicious"
+        ]
+      ]
+    },
+    {
+      "name": "ContentScanObjSizes",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "ContentScanObjTypes",
+      "type": "dynamic",
+      "values": [
+        [],
+        [
+          "html"
+        ],
+        [
+          "javascript"
+        ],
+        [
+          "image"
+        ],
+        [
+          "archive"
+        ]
+      ]
+    },
+    {
+      "name": "Cookies",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "Country",
+      "type": "string",
+      "values": [
+        "US",
+        "GB",
+        "DE",
+        "CN",
+        "HK"
+      ]
+    },
+    {
+      "name": "CPUTimeMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "CreatedAt",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "CSPDirective",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "CustomResolveDurationMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "CustomResolverAddress",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "CustomResolverPolicyID",
+      "type": "string",
+      "values": [
+        "customresolverpolicyid-001",
+        "customresolverpolicyid-002",
+        ""
+      ]
+    },
+    {
+      "name": "CustomResolverPolicyName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "CustomResolverResponse",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Datetime",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Decision",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Description",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "DestAddr",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "DestinationASN",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "DestinationASNName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "DestinationCountry",
+      "type": "string",
+      "values": [
+        "US",
+        "CA",
+        "GB",
+        "DE"
+      ]
+    },
+    {
+      "name": "DestinationGeoHash",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "DestinationIP",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "DestinationIPContinentCode",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "DestinationIPCountryCode",
+      "type": "string",
+      "values": [
+        "US",
+        "GB",
+        "DE",
+        "CN",
+        "HK"
+      ]
+    },
+    {
+      "name": "DestinationPort",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "DestinationTunnelID",
+      "type": "string",
+      "values": [
+        "destinationtunnelid-001",
+        "destinationtunnelid-002",
+        ""
+      ]
+    },
+    {
+      "name": "DetectedProtocol",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "DetectedTimestamp",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "DeviceID",
+      "type": "string",
+      "values": [
+        "deviceid-001",
+        "deviceid-002",
+        ""
+      ]
+    },
+    {
+      "name": "DeviceManufacturer",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "DeviceModel",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "DeviceName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "DeviceSerialNumber",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "DeviceType",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Direction",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "DisconnectTimestamp",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "DispatchNamespace",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "DoHSubdomain",
+      "type": "string",
+      "values": [
+        "contoso.com",
+        "api.contoso.com",
+        "login.contoso.com",
+        ""
+      ]
+    },
+    {
+      "name": "DomainName",
+      "type": "string",
+      "values": [
+        "contoso.com",
+        "api.contoso.com",
+        "login.contoso.com",
+        ""
+      ]
+    },
+    {
+      "name": "DoTSubdomain",
+      "type": "string",
+      "values": [
+        "contoso.com",
+        "api.contoso.com",
+        "login.contoso.com",
+        ""
+      ]
+    },
+    {
+      "name": "DownloadedFileNames",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "DownloadMatchedDlpProfileEntries",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "DownloadMatchedDlpProfiles",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "DstIP",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "DstPort",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "EDEErrors",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "EdgeCFConnectingO2O",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "EdgeColoCode",
+      "type": "string",
+      "values": [
+        "SEA",
+        "SFO",
+        "LHR",
+        "FRA",
+        "HKG",
+        "AMS",
+        "IAD",
+        "DFW"
+      ]
+    },
+    {
+      "name": "EdgeColoID",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "EdgeEndTimestamp",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "EdgePathingOp",
+      "type": "string",
+      "values": [
+        "/",
+        "/login",
+        "/admin",
+        "/etc/passwd",
+        "/search?q=test"
+      ]
+    },
+    {
+      "name": "EdgePathingSrc",
+      "type": "string",
+      "values": [
+        "/",
+        "/login",
+        "/admin",
+        "/etc/passwd",
+        "/search?q=test"
+      ]
+    },
+    {
+      "name": "EdgePathingStatus",
+      "type": "string",
+      "values": [
+        "nr",
+        "unknown",
+        "glob"
+      ]
+    },
+    {
+      "name": "EdgeRequestHost",
+      "type": "string",
+      "values": [
+        "contoso.com",
+        "api.contoso.com",
+        "shop.contoso.com",
+        "login.contoso.com"
+      ]
+    },
+    {
+      "name": "EdgeResponseBodyBytes",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "EdgeResponseBytes",
+      "type": "int",
+      "values": [
+        128,
+        1024,
+        2048,
+        4096,
+        20000,
+        150000,
+        500000
+      ]
+    },
+    {
+      "name": "EdgeResponseCompressionRatio",
+      "type": "real",
+      "values": [
+        0.0,
+        1.0,
+        5.5,
+        25.0,
+        75.0,
+        99.0
+      ]
+    },
+    {
+      "name": "EdgeResponseContentType",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "EdgeResponseStatus",
+      "type": "int",
+      "values": [
+        200,
+        200,
+        200,
+        301,
+        302,
+        403,
+        404,
+        429,
+        500,
+        502
+      ]
+    },
+    {
+      "name": "EdgeServerIP",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "EdgeStartTimestamp",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "EdgeTimeToFirstByteMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "EDNSSubnet",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "EDNSSubnetLength",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "EgressColoName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "EgressIP",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "EgressPort",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "EgressRuleID",
+      "type": "string",
+      "values": [
+        "egressruleid-001",
+        "egressruleid-002",
+        ""
+      ]
+    },
+    {
+      "name": "EgressRuleName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Email",
+      "type": "string",
+      "values": [
+        "admin@contoso.com",
+        "secops@contoso.com",
+        ""
+      ]
+    },
+    {
+      "name": "Entrypoint",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Error",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Event",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "EventDetails",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "EventTimestampMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "EventType",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Exceptions",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "FileInfo",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "FinalDisposition",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "FindingTypeDisplayName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "FindingTypeID",
+      "type": "string",
+      "values": [
+        "findingtypeid-001",
+        "findingtypeid-002",
+        ""
+      ]
+    },
+    {
+      "name": "FindingTypeSeverity",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ForensicCopyID",
+      "type": "string",
+      "values": [
+        "forensiccopyid-001",
+        "forensiccopyid-002",
+        ""
+      ]
+    },
+    {
+      "name": "ForensicCopyStatus",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "From",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "FromName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "GatewayRequestID",
+      "type": "string",
+      "values": [
+        "gatewayrequestid-001",
+        "gatewayrequestid-002",
+        ""
+      ]
+    },
+    {
+      "name": "GREChecksum",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "GREEtherType",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "GREHeaderLength",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "GREKey",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "GRESequenceNumber",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "GREVersion",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "Headers",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "Host",
+      "type": "string",
+      "values": [
+        "contoso.com",
+        "api.contoso.com",
+        "shop.contoso.com",
+        "login.contoso.com"
+      ]
+    },
+    {
+      "name": "HTTPHost",
+      "type": "string",
+      "values": [
+        "contoso.com",
+        "api.contoso.com",
+        "shop.contoso.com",
+        "login.contoso.com"
+      ]
+    },
+    {
+      "name": "HTTPMethod",
+      "type": "string",
+      "values": [
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE"
+      ]
+    },
+    {
+      "name": "HTTPStatusCode",
+      "type": "int",
+      "values": [
+        200,
+        200,
+        200,
+        301,
+        302,
+        403,
+        404,
+        429,
+        500,
+        502
+      ]
+    },
+    {
+      "name": "HTTPVersion",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ICMPChecksum",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ICMPCode",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ICMPType",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ID",
+      "type": "string",
+      "values": [
+        "id-001",
+        "id-002",
+        ""
+      ]
+    },
+    {
+      "name": "IngressColoName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "InitialCategoryIDs",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "InitialCategoryNames",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "InitialResolvedIPs",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "InstanceID",
+      "type": "string",
+      "values": [
+        "instanceid-001",
+        "instanceid-002",
+        ""
+      ]
+    },
+    {
+      "name": "IntegrationDisplayName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "IntegrationID",
+      "type": "string",
+      "values": [
+        "integrationid-001",
+        "integrationid-002",
+        ""
+      ]
+    },
+    {
+      "name": "IntegrationPolicyVendor",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Interface",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "InternalDNSFallbackStrategy",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "InternalDNSRCode",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "InternalDNSViewID",
+      "type": "string",
+      "values": [
+        "internaldnsviewid-001",
+        "internaldnsviewid-002",
+        ""
+      ]
+    },
+    {
+      "name": "InternalDNSZoneID",
+      "type": "string",
+      "values": [
+        "internaldnszoneid-001",
+        "internaldnszoneid-002",
+        ""
+      ]
+    },
+    {
+      "name": "IP",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "IPAddress",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "IPDestinationAddress",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "IPDestinationSubnet",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "IpFirewall",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "IPFragmentOffset",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPHeaderLength",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPMoreFragments",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPProtocol",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPProtocolName",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "IPSourceAddress",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "IPSourceSubnet",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "IPTotalLength",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPTotalLengthBuckets",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPTTL",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPTTLBuckets",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPv4Checksum",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPv4DontFragment",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPv4DSCP",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPv4ECN",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPv4Identification",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPv4Options",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "IPv6DSCP",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPv6ECN",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPv6ExtensionHeaders",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "IPv6FlowLabel",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IPv6Identification",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "IsIsolated",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "IsResponseCached",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "JA3Hash",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "JA4",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "JA4Signals",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "Kind",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "LastKnownGoodColoCode",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "LeakedCredentialCheckResult",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Links",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Location",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "LocationID",
+      "type": "string",
+      "values": [
+        "locationid-001",
+        "locationid-002",
+        ""
+      ]
+    },
+    {
+      "name": "Logs",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "NELType",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "MatchedCategoryIDs",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "MatchedCategoryNames",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "MatchedIndicatorFeedIDs",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "MatchedIndicatorFeedNames",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "MatchIndex",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "MessageDeliveryMode",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "MessageID",
+      "type": "string",
+      "values": [
+        "messageid-001",
+        "messageid-002",
+        ""
+      ]
+    },
+    {
+      "name": "Metadata",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "Method",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "MitigationReason",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "MitigationScope",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "MitigationSystem",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "NewValue",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "Offramp",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "OldValue",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "Origin",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "OriginalSender",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "OriginatorRayID",
+      "type": "string",
+      "values": [
+        "originatorrayid-001",
+        "originatorrayid-002",
+        ""
+      ]
+    },
+    {
+      "name": "OriginBytes",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "OriginDNSResponseTimeMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "OriginIP",
+      "type": "string",
+      "values": [
+        "10.0.1.10",
+        "10.0.2.20",
+        "172.16.4.10",
+        "192.168.10.10"
+      ]
+    },
+    {
+      "name": "OriginPort",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "OriginProto",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "OriginRequestHeaderSendDurationMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "OriginResponseBytes",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "OriginResponseDurationMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "OriginResponseHeaderReceiveDurationMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "OriginResponseHTTPExpires",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "OriginResponseHTTPLastModified",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "OriginResponseStatus",
+      "type": "int",
+      "values": [
+        200,
+        200,
+        403,
+        404,
+        500,
+        502
+      ]
+    },
+    {
+      "name": "OriginSSLProtocol",
+      "type": "string",
+      "values": [
+        "TLSv1.2",
+        "TLSv1.3",
+        "none"
+      ]
+    },
+    {
+      "name": "OriginTCPHandshakeDurationMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "OriginTcpRtt",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "OriginTLSCertificateIssuer",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "OriginTLSCertificateValidationResult",
+      "type": "string",
+      "values": [
+        "origintlscertificatevalidationresult-001",
+        "origintlscertificatevalidationresult-002",
+        ""
+      ]
+    },
+    {
+      "name": "OriginTLSCipher",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "OriginTlsFingerprint",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "OriginTLSHandshakeDurationMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "OriginTlsMode",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "OriginTlsProtocol",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "OriginTlsStatus",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "OriginTLSVersion",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "OSVersion",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Outcome",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "OverrideIP",
+      "type": "string",
+      "values": [
+        "overrideip-001",
+        "overrideip-002",
+        ""
+      ]
+    },
+    {
+      "name": "OverridePort",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "OwnerID",
+      "type": "string",
+      "values": [
+        "ownerid-001",
+        "ownerid-002",
+        ""
+      ]
+    },
+    {
+      "name": "PageURL",
+      "type": "string",
+      "values": [
+        "/",
+        "/login",
+        "/admin",
+        "/etc/passwd",
+        "/search?q=test"
+      ]
+    },
+    {
+      "name": "ParentRayID",
+      "type": "string",
+      "values": [
+        "parentrayid-001",
+        "parentrayid-002",
+        ""
+      ]
+    },
+    {
+      "name": "Password",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Payload",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Phase",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "PolicyID",
+      "type": "string",
+      "values": [
+        "policyid-001",
+        "policyid-002",
+        ""
+      ]
+    },
+    {
+      "name": "PolicyName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "PostureCheckName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "PostureCheckType",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "PostureEvaluatedResult",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "PostureExpectedJSON",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "PostureReceivedJSON",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "PrivateAppAUD",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ProgramFinishDatetime",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ProgramID",
+      "type": "string",
+      "values": [
+        "programid-001",
+        "programid-002",
+        ""
+      ]
+    },
+    {
+      "name": "ProgramStartDatetime",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ProgramType",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Protocol",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ProtocolState",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ProxyEndpoint",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ProxyProtocol",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "PTY",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "PurposeJustificationPrompt",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "PurposeJustificationResponse",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Quarantined",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "QueryCategoryIDs",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "QueryCategoryNames",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "QueryDO",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "QueryID",
+      "type": "string",
+      "values": [
+        "queryid-001",
+        "queryid-002",
+        ""
+      ]
+    },
+    {
+      "name": "QueryIndicatorFeedIDs",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "QueryIndicatorFeedNames",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "QueryName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "QueryNameReversed",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "QueryRD",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "QuerySize",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "QueryTCP",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "QueryType",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "QueryTypeName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "R2Path",
+      "type": "string",
+      "values": [
+        "/",
+        "/login",
+        "/admin",
+        "/etc/passwd",
+        "/search?q=test"
+      ]
+    },
+    {
+      "name": "RayID",
+      "type": "string",
+      "values": [
+        "7f9c2b4a9d0e1234",
+        "842f6a0b1c2d5678",
+        "90ab12cd34ef5678",
+        "abcdef1234567890"
+      ]
+    },
+    {
+      "name": "RCode",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "RData",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "RedirectTargetURI",
+      "type": "string",
+      "values": [
+        "/",
+        "/login",
+        "/admin",
+        "/etc/passwd",
+        "/search?q=test"
+      ]
+    },
+    {
+      "name": "Ref",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Referer",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Referrer",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "RegistrationID",
+      "type": "string",
+      "values": [
+        "registrationid-001",
+        "registrationid-002",
+        ""
+      ]
+    },
+    {
+      "name": "ReplyTo",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ReplyToName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "RequestContextCategoryIDs",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "RequestContextCategoryNames",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "RequestHeaders",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "RequestID",
+      "type": "string",
+      "values": [
+        "req-001",
+        "req-002",
+        "req-003"
+      ]
+    },
+    {
+      "name": "ResolvedIPCategoryIDs",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "ResolvedIPCategoryNames",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "ResolvedIPContinentCodes",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "ResolvedIPCountryCodes",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "ResolverDecision",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ResourceID",
+      "type": "string",
+      "values": [
+        "resourceid-001",
+        "resourceid-002",
+        ""
+      ]
+    },
+    {
+      "name": "ResourceRecords",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "ResourceRecordsJSON",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ResourceType",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ResponseCached",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "ResponseCachedStale",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "ResponseHeaders",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "ResponseReason",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "RuleEvaluationDurationMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "RuleID",
+      "type": "string",
+      "values": [
+        "ruleid-001",
+        "ruleid-002",
+        ""
+      ]
+    },
+    {
+      "name": "RuleName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "RulesetID",
+      "type": "string",
+      "values": [
+        "rulesetid-001",
+        "rulesetid-002",
+        ""
+      ]
+    },
+    {
+      "name": "RulesetOverrideID",
+      "type": "string",
+      "values": [
+        "rulesetoverrideid-001",
+        "rulesetoverrideid-002",
+        ""
+      ]
+    },
+    {
+      "name": "SampleInterval",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ScriptName",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "ScriptTags",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "ScriptVersion",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "SecurityAction",
+      "type": "string",
+      "values": [
+        "allow",
+        "block",
+        "challenge",
+        "js_challenge",
+        "managed_challenge",
+        "log"
+      ]
+    },
+    {
+      "name": "SecurityActions",
+      "type": "dynamic",
+      "values": [
+        [
+          "allow"
+        ],
+        [
+          "block"
+        ],
+        [
+          "challenge"
+        ],
+        [
+          "managed_challenge"
+        ],
+        [
+          "log",
+          "allow"
+        ]
+      ]
+    },
+    {
+      "name": "SecurityRuleDescription",
+      "type": "string",
+      "values": [
+        "Cloudflare Managed Ruleset",
+        "SQL Injection Attempt",
+        "XSS Attempt",
+        "Known Malicious IP",
+        "Rate Limit Rule",
+        "Bot Fight Mode"
+      ]
+    },
+    {
+      "name": "SecurityRuleID",
+      "type": "string",
+      "values": [
+        "efb7b8c949ac4650a09736fc376e9aee",
+        "sqli-rule-001",
+        "xss-rule-002",
+        "bad-ip-rule-003",
+        "rate-limit-004"
+      ]
+    },
+    {
+      "name": "SecurityRuleIDs",
+      "type": "dynamic",
+      "values": [
+        [
+          "efb7b8c949ac4650a09736fc376e9aee"
+        ],
+        [
+          "sqli-rule-001"
+        ],
+        [
+          "xss-rule-002"
+        ],
+        [
+          "bad-ip-rule-003"
+        ],
+        [
+          "rate-limit-004"
+        ]
+      ]
+    },
+    {
+      "name": "SecuritySources",
+      "type": "dynamic",
+      "values": [
+        [
+          "waf"
+        ],
+        [
+          "firewallRules"
+        ],
+        [
+          "botManagement"
+        ],
+        [
+          "rateLimit"
+        ],
+        [
+          "waf",
+          "botManagement"
+        ]
+      ]
+    },
+    {
+      "name": "ServerAddress",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "SessionEndTime",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "SessionFinishDatetime",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "SessionID",
+      "type": "string",
+      "values": [
+        "sessionid-001",
+        "sessionid-002",
+        ""
+      ]
+    },
+    {
+      "name": "SessionStartDatetime",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "SessionStartTime",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "SignatureID",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "SignatureMessage",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "SignatureRevision",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "SinkholeID",
+      "type": "string",
+      "values": [
+        "sinkholeid-001",
+        "sinkholeid-002",
+        ""
+      ]
+    },
+    {
+      "name": "SmartRouteColoID",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "SMTPEnvelopeFrom",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "SMTPEnvelopeTo",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "SMTPHeloServerIP",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "SMTPHeloServerIPAsName",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "SMTPHeloServerIPAsNumber",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "SMTPHeloServerIPGeo",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "SMTPHeloServerName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "SNI",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Source",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "SourceASN",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "SourceASNName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "SourceCountry",
+      "type": "string",
+      "values": [
+        "US",
+        "CA",
+        "GB",
+        "CN",
+        "HK",
+        "RU",
+        "IR"
+      ]
+    },
+    {
+      "name": "SourceGeoHash",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "SourceInternalIP",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "SourceIP",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "185.220.101.34",
+        "91.234.99.42"
+      ]
+    },
+    {
+      "name": "SourceIPContinentCode",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "SourceIPCountryCode",
+      "type": "string",
+      "values": [
+        "US",
+        "GB",
+        "DE",
+        "CN",
+        "HK"
+      ]
+    },
+    {
+      "name": "SourcePort",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "SrcAddr",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "SrcIP",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "SrcIPContinentCode",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "SrcIPCountryCode",
+      "type": "string",
+      "values": [
+        "US",
+        "CA",
+        "GB",
+        "CN",
+        "HK",
+        "RU",
+        "IR"
+      ]
+    },
+    {
+      "name": "SrcPort",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "Status",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "Subject",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "TargetID",
+      "type": "string",
+      "values": [
+        "targetid-001",
+        "targetid-002",
+        ""
+      ]
+    },
+    {
+      "name": "TCPAcknowledgementNumber",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "TCPChecksum",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "TCPDataOffset",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "TCPFlags",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "TCPFlagsString",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "TCPMSS",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "TCPOptions",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "TCPSACKBlocks",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "TCPSACKPermitted",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "TCPSequenceNumber",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "TCPTimestampECR",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "TCPTimestampValue",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "TCPUrgentPointer",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "TCPWindowScale",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "TCPWindowSize",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "TemporaryAccessApprovers",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "TemporaryAccessDuration",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ThreatCategories",
+      "type": "string",
+      "values": [
+        [],
+        [
+          "waf"
+        ],
+        [
+          "bot"
+        ],
+        [
+          "sqli"
+        ],
+        [
+          "xss"
+        ],
+        [
+          "lfi"
+        ],
+        [
+          "rce"
+        ]
+      ]
+    },
+    {
+      "name": "Timestamp",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "TimeZone",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "TimeZoneInferredMethod",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "To",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "ToName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "Transport",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "TransportProtocol",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "TriggeredRuleID",
+      "type": "string",
+      "values": [
+        "triggeredruleid-001",
+        "triggeredruleid-002",
+        ""
+      ]
+    },
+    {
+      "name": "UDPChecksum",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "UDPPayloadLength",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "UntrustedCertificateAction",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "UploadedFileNames",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "UploadMatchedDlpProfileEntries",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "UploadMatchedDlpProfiles",
+      "type": "dynamic",
+      "values": [
+        [],
+        {},
+        [
+          "value-a"
+        ],
+        {
+          "key": "value"
+        }
+      ]
+    },
+    {
+      "name": "UpperTierColoID",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "UpstreamIP",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "UpstreamResponseCode",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "UpstreamResponseTimeMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "URI",
+      "type": "string",
+      "values": [
+        "/",
+        "/login",
+        "/api/v1/orders",
+        "/wp-admin",
+        "/etc/passwd",
+        "/search?q=<script>alert(1)</script>"
+      ]
+    },
+    {
+      "name": "URL",
+      "type": "string",
+      "values": [
+        "/",
+        "/login",
+        "/admin",
+        "/etc/passwd",
+        "/search?q=test"
+      ]
+    },
+    {
+      "name": "URLContainsCDNCGIPath",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "URLHost",
+      "type": "string",
+      "values": [
+        "contoso.com",
+        "api.contoso.com",
+        "login.contoso.com",
+        ""
+      ]
+    },
+    {
+      "name": "UserAgent",
+      "type": "string",
+      "values": [
+        "Mozilla/5.0 Chrome",
+        "curl/8.4.0",
+        "python-requests/2.31.0",
+        "sqlmap/1.7",
+        ""
+      ]
+    },
+    {
+      "name": "UserEmail",
+      "type": "string",
+      "values": [
+        "admin@contoso.com",
+        "secops@contoso.com",
+        ""
+      ]
+    },
+    {
+      "name": "UserID",
+      "type": "string",
+      "values": [
+        "userid-001",
+        "userid-002",
+        ""
+      ]
+    },
+    {
+      "name": "Username",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "UserUID",
+      "type": "string",
+      "values": [
+        "useruid-001",
+        "useruid-002",
+        ""
+      ]
+    },
+    {
+      "name": "Verdict",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "VirtualNetworkID",
+      "type": "string",
+      "values": [
+        "virtualnetworkid-001",
+        "virtualnetworkid-002",
+        ""
+      ]
+    },
+    {
+      "name": "VirtualNetworkName",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "WAFAttackScore",
+      "type": "int",
+      "values": [
+        1,
+        5,
+        10,
+        20,
+        50,
+        80,
+        99
+      ]
+    },
+    {
+      "name": "WAFRCEAttackScore",
+      "type": "int",
+      "values": [
+        1,
+        5,
+        10,
+        20,
+        50,
+        80,
+        99
+      ]
+    },
+    {
+      "name": "WAFSQLiAttackScore",
+      "type": "int",
+      "values": [
+        1,
+        5,
+        10,
+        20,
+        50,
+        80,
+        99
+      ]
+    },
+    {
+      "name": "WAFXSSAttackScore",
+      "type": "int",
+      "values": [
+        1,
+        5,
+        10,
+        20,
+        50,
+        80,
+        99
+      ]
+    },
+    {
+      "name": "WallTimeMs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "When",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "WorkerCPUTime",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "WorkerScriptName",
+      "type": "string",
+      "values": [
+        "203.0.113.42",
+        "198.51.100.17",
+        "10.0.1.10",
+        ""
+      ]
+    },
+    {
+      "name": "WorkerStatus",
+      "type": "string",
+      "values": [
+        "",
+        "value-a",
+        "value-b",
+        "value-c"
+      ]
+    },
+    {
+      "name": "WorkerSubrequest",
+      "type": "boolean",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "name": "WorkerSubrequestCount",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "WorkerWallTimeUs",
+      "type": "int",
+      "values": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        50,
+        100,
+        200,
+        403,
+        404,
+        500
+      ]
+    },
+    {
+      "name": "ZoneName",
+      "type": "string",
+      "values": [
+        "contoso.com",
+        "api.contoso.com",
+        "shop.contoso.com",
+        "login.contoso.com",
+        "cdn.contoso.com"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+let lookback = 24h;
+let ip_reputation = dynamic(["unknown", "badHost", "greylist", "securityScanner", "scan", "tor"]);
+let Cloudflare = union isfuzzy=true (
+    datatable(TimeGenerated:datetime, ZoneName:string, ClientIP:string, ClientIPClass:string, ClientCountry:string, ClientRequestHost:string, ClientRequestPath:string, ClientRequestURI:string, ClientRequestUserAgent:string, EdgeResponseStatus:int, SecurityAction:string)[]
+), CloudflareV2_CL;
+Cloudflare
+| where TimeGenerated >= ago(lookback)
+| where ClientIPClass in~ (ip_reputation)
+| extend CompleteUrl = strcat(ClientRequestHost, ClientRequestPath)
+| summarize
+    Requests = count(),
+    Zones = make_set(ZoneName, 10),
+    Urls = make_set(CompleteUrl, 20),
+    Countries = make_set(ClientCountry, 10),
+    UserAgents = make_set(ClientRequestUserAgent, 10),
+    Statuses = make_set(EdgeResponseStatus, 10),
+    Actions = make_set(SecurityAction, 10),
+    FirstSeen = min(TimeGenerated),
+    LastSeen = max(TimeGenerated)
+    by ClientIP, ClientIPClass
+| order by Requests desc
+| take 50

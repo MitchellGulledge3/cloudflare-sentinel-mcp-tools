@@ -1,0 +1,27 @@
+let lookback = 24h;
+let Cloudflare = union isfuzzy=true (
+    datatable(TimeGenerated:datetime, ZoneName:string, ClientIP:string, ClientRequestUserAgent:string, ClientRequestMethod:string, ClientRequestURI:string, BotScore:int, BotDetectionTags:dynamic, BotTags:dynamic, EdgeResponseStatus:int)[]
+), CloudflareV2_CL;
+let EmptyUA =
+    Cloudflare
+    | where TimeGenerated >= ago(lookback)
+    | where isempty(ClientRequestUserAgent)
+    | summarize EmptyUARequests=count(), EmptyUAUris=make_set(ClientRequestURI, 20) by ClientIP, ZoneName;
+let MultipleUA =
+    Cloudflare
+    | where TimeGenerated >= ago(lookback)
+    | where isnotempty(ClientRequestUserAgent)
+    | summarize DistinctUserAgents=dcount(ClientRequestUserAgent), UserAgents=make_set(ClientRequestUserAgent, 20), Requests=count() by ClientIP, ZoneName, bin(TimeGenerated, 15m)
+    | where DistinctUserAgents > 3;
+let LowBotScore =
+    Cloudflare
+    | where TimeGenerated >= ago(lookback)
+    | where BotScore between (0 .. 29)
+    | summarize LowBotScoreRequests=count(), AvgBotScore=avg(BotScore), BotTags=make_set(BotTags, 20), BotDetectionTags=make_set(BotDetectionTags, 20), Uris=make_set(ClientRequestURI, 20) by ClientIP, ZoneName;
+union
+    (EmptyUA | extend Finding="Empty user agent", Score=EmptyUARequests, Details=EmptyUAUris),
+    (MultipleUA | extend Finding="Multiple user agents per IP/time window", Score=Requests, Details=UserAgents),
+    (LowBotScore | extend Finding="Low BotScore automation", Score=LowBotScoreRequests, Details=Uris)
+| project Finding, ClientIP, ZoneName, Score, Details, EmptyUARequests, DistinctUserAgents, LowBotScoreRequests, AvgBotScore, BotTags, BotDetectionTags
+| order by Score desc
+| take 100

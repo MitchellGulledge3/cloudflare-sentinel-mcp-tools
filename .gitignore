@@ -1,0 +1,6 @@
+.env
+.vscode/mcp.json
+.mcp.json
+.venv/
+__pycache__/
+*.pyc
