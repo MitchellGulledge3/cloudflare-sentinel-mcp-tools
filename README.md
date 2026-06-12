@@ -11,10 +11,10 @@ The repo includes both:
 
 ## Grounding
 
-Official schema:
+Official schema (the **Cloudflare CCF** solution, which provisions `CloudflareV2_CL`):
 
 ```text
-Azure/Azure-Sentinel/Solutions/Cloudflare/Data Connectors/CloudflareLog_CCF/CloudflareLog_Table.json
+Azure/Azure-Sentinel/Solutions/Cloudflare CCF/Data Connectors/CloudflareLog_CCF/CloudflareLog_Table.json
 ```
 
 Official analytic rules used as design inspiration:
@@ -69,7 +69,12 @@ For detailed usage, input arguments, KQL strategy, and expected output shape, se
 4. Permission to author custom MCP collections in Sentinel Platform Services.
 5. Python 3.9+.
 
-This is an alpha/private-preview style surface. The publisher and runtime both use the Sentinel Platform Services resource ID `4500ebfb-89b6-4b14-a480-7f749797bfcd`.
+This is an alpha/private-preview style surface. The publisher and runtime both use the Sentinel Platform Services resource ID `4500ebfb-89b6-4b14-a480-7f749797bfcd`. In practice:
+
+- The tenant must have Microsoft Sentinel data lake and the required Microsoft Defender / Sentinel Platform Services licensing enabled.
+- To **create, update, or delete** custom tools, use an identity with Security Operator, Security Administrator, or Global Administrator privileges for the Microsoft Security experience plus read access to the target Sentinel workspace.
+- To **list or invoke** the tools, use an identity with Security Reader or Global Reader privileges plus read access to the target Sentinel workspace.
+- If API publishing is unavailable in your tenant, create the same KQL as custom tools through the Microsoft Defender portal / Advanced hunting "Save as tool" flow, then use the same runtime endpoint pattern.
 
 ## Seed sample Cloudflare data with LogSeeder
 
@@ -163,6 +168,32 @@ python3 scripts/write-vscode-mcp-config.py \
 
 Open `.vscode/mcp.json`, start the MCP server, and ask Copilot Chat to call the Cloudflare tools.
 
+## Configure any MCP-capable agent
+
+Register this remote MCP endpoint in any MCP-capable agent runtime that supports authenticated HTTP MCP servers:
+
+```text
+https://sentinel.microsoft.com/mcp/custom/Cloudflare-Sentinel-MCP-Tools/
+```
+
+At runtime, every tool requires:
+
+```json
+{
+  "workspaceId": "<workspace-customer-id>"
+}
+```
+
+`Cloudflare_Client_IP_Investigation` also requires:
+
+```json
+{
+  "ClientIP": "203.0.113.42"
+}
+```
+
+`workspaceId` is the workspace customer ID the Sentinel custom MCP runtime uses to bind the KQL execution target. The KQL text itself does not call `workspace("<id>")`; target selection is handled by the platform tool runtime.
+
 ## Repository map
 
 | Path | Purpose |
@@ -176,3 +207,10 @@ Open `.vscode/mcp.json`, start the MCP server, and ask Copilot Chat to call the 
 | `docs/tool-reference.md` | Deep explanation of every tool and analytic-rule lineage |
 | `docs/sample-output.md` | Captured/sanitized sample output from live runs |
 | `docs/runbook.md` | Call-ready runbook |
+
+## Notes for alpha users
+
+- The tools are read-only KQL tools.
+- All tools query the official Cloudflare CCF table `CloudflareV2_CL` directly (not a parser alias).
+- `FirstSeen`/`LastSeen` in output are computed from `TimeGenerated`; time filtering is always done on `TimeGenerated`.
+- If a workspace has no Cloudflare rows, the tools execute but return zero-row or zero-count output.
